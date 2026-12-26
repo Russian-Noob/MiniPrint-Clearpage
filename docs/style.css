@@ -1,0 +1,208 @@
+:root {
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --bg: #f6f7fb;
+  --ink: #232640;
+  --muted: #61667e;
+  --purple: #6044c7;
+  --line: #e8e8f1;
+  --good: #087352;
+  --bad: #a34126;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: radial-gradient(ellipse at 50% 20%, #ebe7fc 0, transparent 540px);
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important }
+main { max-width: 460px; margin: auto }
+header, .brand, .steps > div, button, summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header, .steps > div, summary { justify-content: space-between }
+header { padding: 3px 4px 17px }
+.brand { font-weight: 760; letter-spacing: -.7px; font-size: 22px }
+.product {
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #e6e2fc;
+  font-weight: 650;
+  font-size: 13px;
+  color: #59429e;
+}
+.panel {
+  background: white;
+  border: 1px solid #e8e6f4;
+  border-radius: 24px;
+  box-shadow: 0 5px 21px #3a315509;
+}
+.test {
+  text-align: center;
+  padding: 17px clamp(16px, 5vw, 26px) 15px;
+}
+.art img { display: block; margin: auto; width: auto; max-width: 100%; height: clamp(94px, 15dvh, 132px) }
+h1 { font-size: clamp(23px, 6vw, 28px); letter-spacing: -.8px; line-height: 1.17; margin: 10px 0 7px }
+p { margin: 0; color: var(--muted) }
+#level { display: block; margin: 7px 0; color: var(--good); font-size: 34px; line-height: 1.1 }
+#message { font-size: 15px; max-width: 355px; margin: auto }
+.test[data-tone="error"] #message { color: var(--bad) }
+button, summary, a { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+button, textarea { font: inherit }
+button {
+  background: none;
+  appearance: none;
+  border-radius: 15px;
+  border: none;
+  color: var(--purple);
+  font-weight: 650;
+  padding: 10px 12px;
+  width: 100%;
+  min-height: 46px;
+  justify-content: center;
+  transition: transform .15s;
+}
+button:active:not(:disabled) { transform: scale(.98) }
+:focus-visible { outline: 3px solid #8770d9; outline-offset: 3px }
+button:disabled { opacity: .7; cursor: default }
+a { color: var(--purple); text-underline-offset: 2px }
+.symbols { position: absolute; width: 0; height: 0 }
+button svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#actions { margin: 18px 0 0 }
+.primary {
+  min-height: 52px;
+  background: var(--purple);
+  color: white;
+  box-shadow: 0 4px 9px #6545c51f;
+}
+.primary.cancel { min-height: 45px; color: #56369f; background: #f1eefd; box-shadow: none }
+.text-btn { font-size: 15px }
+#retry { margin-bottom: -7px }
+#picker:not(:empty) { text-align: left; margin-top: 10px }
+#picker summary { padding-inline: 5px; font-size: 14px; color: var(--muted); justify-content: flex-start }
+#picker summary::after { margin-left: auto }
+.device {
+  padding: 13px 15px;
+  margin: 6px 0;
+  background: #f4f4fa;
+  justify-content: space-between;
+  text-align: left;
+  color: var(--ink);
+}
+#printers .device { background: #dcf6ed; color: #0c674f }
+#others { max-height: 215px; overflow-y: auto }
+.steps {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  margin-top: 17px;
+  font-size: 14px;
+}
+.steps > div { min-height: 30px; text-align: left; color: var(--muted) }
+.steps strong {
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.steps [data-value] strong::before {
+  content: "";
+  display: inline-block;
+  vertical-align: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 7px;
+  background: currentColor;
+}
+.steps [data-value="ok"] strong { color: var(--good) }
+.steps [data-value="wait"] strong { color: var(--purple) }
+.steps [data-value="bad"] strong { color: var(--bad) }
+.note { padding-top: 10px; font-size: 13px }
+.info { padding: 0 19px; margin-top: 13px; border-radius: 19px }
+.info > details { border-bottom: 1px solid var(--line) }
+details > summary {
+  min-height: 49px;
+  padding: 8px 0;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+summary::-webkit-details-marker { display:none }
+summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 5px 4px;
+  border: solid var(--muted);
+  border-width: 0 1.8px 1.8px 0;
+  transform: rotate(45deg);
+}
+details[open] > summary::after { transform: rotate(225deg); margin-bottom: -3px }
+ol { margin: 0 0 9px; padding-left: 21px; font-size: 14px }
+li { margin-bottom: 7px }
+details p { font-size: 14px; margin-bottom: 12px }
+#copyReport { min-height: 50px }
+pre {
+  margin: 0 0 10px;
+  padding: 12px;
+  background: #f4f4fa;
+  border-radius: 12px;
+  text-align: left;
+  white-space: pre-wrap;
+  font: 13px/1.55 ui-monospace, Menlo, Consolas, monospace;
+}
+#manualCopy { width: 100%; height: 130px; border: 1px solid var(--purple); border-radius: 10px; padding: 10px }
+#notice:not(:empty) {
+  position: fixed;
+  box-shadow: 0 4px 18px #131c4324;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border-radius: 15px;
+  background: #252741;
+  color: white;
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 1;
+}
+footer { text-align: center; padding: 15px 3px 0; font-size: 12px }
+footer p + p { margin-top: 4px }
+@media (min-height: 930px) { main { padding-top: min(8vh, 70px) } }
+@media (max-height: 680px) {
+  .art img { height: 80px }
+  header { padding-bottom: 11px }
+  .test { padding-top: 11px }
+  #actions { margin-top: 13px }
+  .steps { margin-top: 12px }
+}
+@media (max-height: 480px) {
+  .art { display: none }
+  h1 { margin-top: 0; font-size: 22px }
+}
+@media (prefers-reduced-motion: reduce) { button { transition: none } }
+@media (hover: hover) {
+  .primary:hover:not(.cancel) { background: #5235bb }
+  .text-btn:hover, .device:hover, .cancel:hover { background: #f1edfc }
+  summary:hover { color: var(--purple) }
+}

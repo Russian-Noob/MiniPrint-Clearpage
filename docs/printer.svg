@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="132" viewBox="0 0 244 132" fill="none">
+  <defs>
+    <linearGradient id="top" x1="0" x2="0.5" y2="1"><stop stop-color="#f8fffe"/><stop offset="1" stop-color="#b6eddc"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a1e4d0"/><stop offset="1" stop-color="#73c9af"/></linearGradient>
+    <linearGradient id="paper" x2="0.2" y2="1"><stop stop-color="#ddd7f9"/><stop offset=".26" stop-color="#fff"/><stop offset="1" stop-color="#f8f6ff"/></linearGradient>
+  </defs>
+  <ellipse cx="121" cy="68" rx="97" ry="57" fill="#f3f0ff"/>
+  <ellipse cx="119" cy="109" rx="74" ry="9" fill="#dfd8fa"/>
+  <g stroke="#303456" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M56 61 67 31Q70 21 82 21H145Q156 21 160 31L176 61V91Q176 103 162 103H71Q56 103 56 90Z" fill="url(#side)"/>
+    <path d="M56 68V61L67 31Q70 21 82 21H145Q156 21 160 31L176 61V68Z" fill="url(#top)"/>
+    <rect x="56" y="52" width="120" height="47" rx="15" fill="url(#top)"/>
+    <path d="M60 63Q63 56 72 56H159" stroke="white" opacity=".8"/>
+    <path d="M85 34H144" stroke="#76c1aa" stroke-width="4"/>
+    <path d="M85 33H144" stroke-width="2.4"/>
+    <rect x="74" y="70" width="84" height="8" rx="4" fill="#494570"/>
+    <path d="M83 74H148C147 90 151 105 140 119L131 115L124 119L116 115L108 119L100 115L92 119L84 115L74 119C84 105 81 86 83 74Z" fill="url(#paper)"/>
+    <path d="M94 87H132M94 94H122M93 101H111" stroke="#aca2db" stroke-width="3"/>
+    <circle cx="163" cy="61.5" r="3" fill="#38b083" stroke-width="1.6"/>
+    <path d="M28 52Q36 52 36 42Q37 52 44 52Q36 52 36 62Q36 52 28 52Z" fill="#f8cc6f" stroke="#d09236" stroke-width="1.4"/>
+    <path d="M190 82Q196 82 196 75Q196 82 202 82Q196 82 196 89Q196 82 190 82Z" fill="#d0bcfb" stroke="#8965d6" stroke-width="1.5"/>
+    <circle cx="46" cy="84" r="2" fill="#ae9ae4" stroke="none"/>
+    <circle cx="58" cy="22" r="3" fill="#85d4be" stroke="none"/>
+    <circle cx="184" cy="34" r="25" fill="#6549cf" stroke="white" stroke-width="4"/>
+    <path d="M176 27L191 41L184 48V20L191 27L176 41" stroke="white" stroke-width="2.7"/>
+  </g>
+</svg>

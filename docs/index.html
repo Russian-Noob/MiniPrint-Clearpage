@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>MiniPrint · Проверка MXW01 в Clearpage</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="bluetooth" viewBox="0 0 24 24"><path d="m6 7 11 10-5 5V2l5 5L6 17"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="cancel" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </svg>
+  <template id="arrow"><svg aria-hidden="true"><use href="#next"/></svg></template>
+  <main>
+    <header>
+      <span class="brand"><img src="icon.svg" width="34" height="34" alt="">MiniPrint</span>
+      <span class="product">Clearpage</span>
+    </header>
+
+    <section class="panel test" aria-labelledby="title">
+      <div class="art">
+        <img src="printer.svg" width="244" height="132" alt="">
+      </div>
+      <h1 id="title">Проверка MXW01</h1>
+      <div aria-live="polite" aria-atomic="true">
+        <strong id="level" hidden></strong>
+        <p id="message">Проверяем доступ к Clearpage…</p>
+      </div>
+      <div id="actions">
+        <button id="primary" class="primary" type="button" disabled>
+          <svg aria-hidden="true"><use id="actionIcon" href="#bluetooth"/></svg>
+          <span id="actionLabel">Найти MXW01</span>
+        </button>
+        <button id="retry" class="text-btn" type="button" hidden>Проверить доступ снова</button>
+      </div>
+
+      <div id="picker" hidden>
+        <div id="printers"></div>
+        <details id="nearby" hidden>
+          <summary>Другие устройства <span id="count"></span></summary>
+          <div id="others"></div>
+        </details>
+      </div>
+
+      <div class="steps" aria-label="Результаты проверки">
+        <div id="bridgeStep"><span>Clearpage</span><strong>Проверка</strong></div>
+        <div id="deviceStep"><span>Принтер</span><strong>—</strong></div>
+        <div id="batteryStep"><span>Заряд</span><strong>—</strong></div>
+      </div>
+      <p class="note">Только запрос состояния, без печати</p>
+      <noscript>Включите JavaScript для проверки.</noscript>
+    </section>
+
+    <div class="panel info">
+      <details id="help">
+        <summary>Как запустить на iPhone</summary>
+        <ol>
+          <li>Скопируйте адрес этой страницы и откройте его в
+            <a href="https://apps.apple.com/ru/app/clearpage-browser/id6839051062" target="_blank" rel="noopener noreferrer">Clearpage Browser</a>.
+          </li>
+          <li>Сохраните страницу в <b>Favorites</b> и обновите её. Для проверки через App Clip выберите её в <b>App Clip → Page to open</b> и нажмите <b>Copy App Clip link</b>.</li>
+          <li>Включите MXW01 и отключите его от других приложений. Нажмите <b>«Найти MXW01»</b>, разрешите Bluetooth и выберите принтер. Держите страницу открытой.</li>
+        </ol>
+        <p>Если вам уже дали ссылку App Clip, нажмите «Открыть» и переходите к шагу 3.</p>
+        <p>Обычная вкладка Safari проверяет только наличие Clearpage. Этот тест не использует beacio.</p>
+      </details>
+      <details id="diagnostics">
+        <summary>Данные проверки</summary>
+        <pre id="report"></pre>
+        <p>Отчёт не содержит имён и идентификаторов устройств. Передавайте его только по своему желанию.</p>
+      </details>
+      <button id="copyReport" type="button" class="text-btn">
+        <svg aria-hidden="true"><use href="#copy"/></svg>Скопировать отчёт
+      </button>
+    </div>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <textarea id="manualCopy" aria-label="Текст для копирования" readonly hidden></textarea>
+    <footer>
+      <p>Тестовая страница MiniPrint · <span id="version"></span></p>
+      <p>App Clip передаёт сведения о сеансе сервису Clearpage.
+        <a href="https://clearpage-browser.netlify.app/privacy.html" target="_blank" rel="noopener noreferrer">Подробнее</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
